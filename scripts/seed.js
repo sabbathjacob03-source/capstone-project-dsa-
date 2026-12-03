@@ -2,9 +2,12 @@ import { createSqliteRepository } from '../src/repositories/sqlite.js';
 import * as eventService from '../src/services/eventService.js';
 
 const repository = createSqliteRepository();
+const includeDemoEvent = process.argv.includes('--demo');
 
 try {
-  if (repository.countEvents() > 0) {
+  if (!includeDemoEvent) {
+    console.log('Sample event seeding is disabled. Run `npm run seed -- --demo` to add it.');
+  } else if (repository.countEvents() > 0) {
     console.log('Database already contains event data; seed skipped.');
   } else {
     const event = await eventService.createEvent(repository, 'seed-organizer', {

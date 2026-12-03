@@ -17,17 +17,16 @@ There are no third-party runtime dependencies.
 
 ## Getting started
 
-From the project root, initialize the sample data once, then start the server:
+From the project root, start the server:
 
 ```powershell
-npm run seed
 npm start
 ```
 
 The SQLite database is stored at `data/ticketing.sqlite` and retained across
-server restarts. The seed command skips initialization once events exist. To
-compare the unsafe check-then-write behavior with the atomic fix, run
-`npm run oversell`.
+server restarts. To add the optional sample event, run
+`npm run seed -- --demo` before starting the server. To compare the unsafe
+check-then-write behavior with the atomic fix, run `npm run oversell`.
 
 Run the tests with:
 

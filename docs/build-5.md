@@ -14,7 +14,7 @@ built-ins only, including `node:sqlite`.
 - `src/db/connection.js`: opens the database and enables foreign-key checks.
 - `src/repositories/sqlite.js`: persistent repository with the same collection
   methods as the in-memory repository, plus an atomic booking reservation.
-- `scripts/seed.js`: initializes sample data once.
+- `scripts/seed.js`: optionally adds a sample event with `npm run seed -- --demo`.
 - `scripts/oversell-demo.js`: compares the unsafe check-then-write race with
   the SQLite reservation.
 - `test/oversell.test.js`: proves only one of 50 requests can book the final
@@ -64,12 +64,12 @@ both observe the same seat as available before either write happens.
 From the project root:
 
 ```powershell
-npm run seed
 npm start
 ```
 
-The seed command skips if event data already exists. The database file remains
-available after the server exits and starts again.
+Sample event data is optional; run `npm run seed -- --demo` before starting the
+server if you want it. The database file remains available after the server
+exits and starts again.
 
 Run the test suite with:
 
